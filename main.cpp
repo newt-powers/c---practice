@@ -6,6 +6,7 @@
 #include <fstream>
 #include <assert.h>
 #include <stdio.h>
+#include <stack>
 using namespace std;
 
 //replaces text with value before compile time (macro)
@@ -161,6 +162,29 @@ void partyAttendance(std::vector<string> attendees) {
     }
 }
 
+//inline functions, useful for small code, expanded at compilation
+inline void squared(int a, int b) {
+    cout << pow(a, b) << endl;
+}
+
+//user defined data type for sequential, clean integer values, ex: 0,1,2
+enum holyTrinity {
+    FATHER,
+    SON,
+    HOLY_SPIRIT
+};
+
+enum happyTime {
+    SAY = 6,
+    GEX = 9
+};
+
+//enum class, for type safety, ensures no same constant names
+enum class danger {
+    Mininum = 1,
+    Maximum = 69
+};
+
 int main() {
     std::cout << "Hello world!" << std::endl;
 
@@ -253,10 +277,10 @@ int main() {
 
     //to prevent dangling pointers, delete and then assign ptr = nullptr;
 
-    int x = 5;
-    int &ref = x;
-    ref = 6;
-    cout << "reference value is " << ref << endl;
+    // int x = 5;
+    // int &ref = x;
+    // ref = 6;
+    // cout << "reference value is " << ref << endl;
 
     //intercity drinking tour!!!
     int numCities;
@@ -396,7 +420,6 @@ int main() {
     //str.find("he"); //outputs the index where "he" starts or npos(???)
 
     //C++ interview questions
-    
 
     //emanuel questions
     
@@ -406,5 +429,65 @@ int main() {
 
     //map and set????
 
+    //exception handling
+    try {
+        throw 5;
+    } catch(...) {
+        cout << "exception handled";
+    }
+    try {
+        throw out_of_range("out of range oof");
+    } catch(exception e) {
+        cout << "Error type: " << e.what() << endl;
+    }
+    try {
+        // int arrayBunches[5] = {1, 2, 3, 4, 5};
+        // arrayBunches[6];
+        vector<int> v = {1, 2, 3, 4, 5};
+        v.at(10);
+    } catch(exception &o) {
+        cout << "Caught this: " << o.what() << endl;
+    }
+
+    //inline functions
+    squared(1,2);
+    squared(3,4);
+    squared(5,6);
+
+    //recursion
+
+    //union
+
+    //enum
+    holyTrinity ho = HOLY_SPIRIT;
+    cout << ho << endl;
+    happyTime ha = GEX;
+    cout << ha << endl;
+    //initalize from enum class with class keyword
+    danger d = danger::Maximum;
+    cout << static_cast<int>(d) << endl;
+
+    //queue
+
+    //stack, like stack of books, LIFO
+    //push, top, pop, empty, size
+    stack<int> stack;
+    stack.push(1);
+    stack.push(2);
+    stack.push(3);
+    stack.push(4);
+    cout << "The top of the stack is " << stack.top() << endl;
+    stack.pop();
+    cout << "The new top of the stack is " << stack.top() << endl;
+    if(!stack.empty()) {
+        cout << "The stack is not empty." << endl;
+    }
+    cout << "The size of the stack is " << stack.size() << endl;
+    //pseudotraversal: create stack, create copy, loop and find top, then pop, repeat
+    // stack<int> copyStack(stack);
+    // while(!copyStack.empty()) {
+    //     cout << copyStack.top() << " " << endl;
+    //     copyStack.pop();
+    // }
     return 0;
 }
