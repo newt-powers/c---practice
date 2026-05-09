@@ -7,6 +7,7 @@
 #include <assert.h>
 #include <stdio.h>
 #include <stack>
+#include <queue>
 using namespace std;
 
 //replaces text with value before compile time (macro)
@@ -183,6 +184,16 @@ enum happyTime {
 enum class danger {
     Mininum = 1,
     Maximum = 69
+};
+
+union Apple {
+    int a; //allocated memory
+    char b; //then added at start
+};
+
+union Banana {
+    int c[20];
+    char d;
 };
 
 int main() {
@@ -456,7 +467,19 @@ int main() {
 
     //recursion
 
-    //union
+    //union, user-defined dtat ypews, holds members of diff data types
+    //share same memory space, >= memory of largest member
+    //changing value of one member overwrites values of others
+    //find size of unions
+    cout << "Size of union Apple: " << sizeof(Apple) << endl;
+    cout << "Size of union Banana: " << sizeof(Banana) << endl;
+    Apple apple;
+    Banana banana;
+    apple.a = 5;
+    banana.d = 'h';
+    cout << "The apple a is " << apple.a << endl;
+    cout << "The banana d is " << banana.d << endl;
+    //ANONYMOUS AND NESTED UNIONS
 
     //enum
     holyTrinity ho = HOLY_SPIRIT;
@@ -467,7 +490,32 @@ int main() {
     danger d = danger::Maximum;
     cout << static_cast<int>(d) << endl;
 
-    //queue
+    //queue, FIFO (opposite of stack)
+    //push, front, back, pop, empty, size
+    queue<int> q;
+    q.push(5);
+    q.push(20);
+    q.push(30);
+    q.push(50);
+    cout << "The front of the queue is " << q.front() << endl;
+    cout << "The back of the queue is " << q.back() << endl;
+    q.pop();
+    cout << "The new front of the queue is " << q.front() << endl;
+    if(!q.empty()) {
+        cout << "The queue is not empty!" << endl;
+    }
+    cout << "The size of the queue is " << q.size() << endl;
+    
+    //queue pseudo traversal
+    queue<int> qCopy;
+    qCopy = q;
+    int size = qCopy.size();
+    cout << "The printed queue list is ";
+    for(int i = 0; i < size; i++) {
+        cout << qCopy.front() << " ";
+        qCopy.pop();
+    }
+    cout << "\n";
 
     //stack, like stack of books, LIFO
     //push, top, pop, empty, size
