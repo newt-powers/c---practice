@@ -196,6 +196,22 @@ union Banana {
     char d;
 };
 
+struct happyGirl {
+    int happyLevel;
+    union transGirl {
+        int estradiolMg;
+        int gayLevel;
+    } trans;
+};
+
+void iLikeYou(int n) {
+    //base case, went to end the recursion
+    if(n==0) { return; }
+    cout << "I like you! :3" << endl;
+    //recursive call, continues repetition
+    iLikeYou(n-1);
+}
+
 int main() {
     std::cout << "Hello world!" << std::endl;
 
@@ -465,7 +481,10 @@ int main() {
     squared(3,4);
     squared(5,6);
 
-    //recursion
+    //recursion, calls itself repeatedly until condition is met
+    //adds calls to the call stack in order and then executes one by one 
+    //after base case met
+    iLikeYou(5);
 
     //union, user-defined dtat ypews, holds members of diff data types
     //share same memory space, >= memory of largest member
@@ -480,6 +499,11 @@ int main() {
     cout << "The apple a is " << apple.a << endl;
     cout << "The banana d is " << banana.d << endl;
     //ANONYMOUS AND NESTED UNIONS
+    happyGirl goodGirl;
+    goodGirl.trans.gayLevel = 69420;
+    cout << "The good girl's gay level is " << goodGirl.trans.gayLevel << endl;
+    //anonynous is the EXACT same except skip the trans name
+    //AKA happyGirl newGirl; newGirl.estradiolMg = 500;
 
     //enum
     holyTrinity ho = HOLY_SPIRIT;
@@ -537,5 +561,14 @@ int main() {
     //     cout << copyStack.top() << " " << endl;
     //     copyStack.pop();
     // }
+
+    //8 bit array 0 to 255
+    vector<double> grayscale = {0, 255, 233, 20, 135, 67, 93, 82};
+    sort(grayscale.begin(), grayscale.end());
+    int length = grayscale.size(); //8 bits
+    cout << "The length of the array is " << length << endl;
+    double median = (grayscale[(length/2)-1]+grayscale[length/2])/2;
+    cout << "The median of the array is " << median << endl; //should be 82+93/2 = 87.5
+
     return 0;
 }
