@@ -151,6 +151,27 @@ class Derived : public Base {
         void printThis() override { cout << 1; }
 };
 
+//person class, name and age attributes, constructor, printInfo method, two person objects in main
+class Person2 {
+        private:
+            //attributes
+            int age;
+            string name;
+        public:
+            //default constructor
+            Person2() {};
+            //constructor
+            Person2(int age, string name) {
+                this->age = age;
+                this->name = name;
+            };
+            ~Person2() {};
+            void printInfo(Person2 person) {
+                cout << "This person's age is " << person.age << "." << endl;
+                cout << "This person's name is " << person.name << "." << endl;
+            }
+    };
+
 struct hello {
     string name;
     void printName() { cout << "the name is " << name << endl;}
@@ -544,18 +565,18 @@ int main() {
 
     //stack, like stack of books, LIFO
     //push, top, pop, empty, size
-    stack<int> stack;
-    stack.push(1);
-    stack.push(2);
-    stack.push(3);
-    stack.push(4);
-    cout << "The top of the stack is " << stack.top() << endl;
-    stack.pop();
-    cout << "The new top of the stack is " << stack.top() << endl;
-    if(!stack.empty()) {
+    stack<int> stack2;
+    stack2.push(1);
+    stack2.push(2);
+    stack2.push(3);
+    stack2.push(4);
+    cout << "The top of the stack is " << stack2.top() << endl;
+    stack2.pop();
+    cout << "The new top of the stack is " << stack2.top() << endl;
+    if(!stack2.empty()) {
         cout << "The stack is not empty." << endl;
     }
-    cout << "The size of the stack is " << stack.size() << endl;
+    cout << "The size of the stack is " << stack2.size() << endl;
     //pseudotraversal: create stack, create copy, loop and find top, then pop, repeat
     // stack<int> copyStack(stack);
     // while(!copyStack.empty()) {
@@ -563,13 +584,28 @@ int main() {
     //     copyStack.pop();
     // }
 
+    stack<int> doubles;
+    doubles.push(5);
+    doubles.push(21);
+    cout << "the top of the stack is " << doubles.top() << endl;
+
     //8 bit array 0 to 255
     vector<double> grayscale = {0, 255, 233, 20, 135, 67, 93, 82};
+    vector<int> manyNums = {5, 4, 3, 2, 1, 2, 3, 4, 5};
+    sort(manyNums.begin(), manyNums.end());
+    int lengthManyNums = manyNums.size();
+    cout << "The length of the manyNums array is " << lengthManyNums << endl;
     sort(grayscale.begin(), grayscale.end());
     int length = grayscale.size(); //8 bits
     cout << "The length of the array is " << length << endl;
     double median = (grayscale[(length/2)-1]+grayscale[length/2])/2;
     cout << "The median of the array is " << median << endl; //should be 82+93/2 = 87.5
+
+    Person2 person5;
+    Person person3mil;
+
+    // person5.age = 50;
+    // person5.name = ""
 
     return 0;
 }
